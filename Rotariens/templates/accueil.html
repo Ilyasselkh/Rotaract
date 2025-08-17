@@ -1,0 +1,605 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="EL KHYARI Ilyas">
+    <link rel="icon" href="{% static 'roue.png' %}" type="image/x-icon">
+    <title>Accueil - Rotaract</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- Pour les icônes -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet"> <!-- Importation de la police Poppins -->
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        /* Menu Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 5px 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            position: relative;
+        }
+        .logo {
+            height: 50px;
+        }
+        .menu {
+            list-style: none;
+            display: flex;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu li {
+            position: relative;
+            margin: 0 15px; /* Réduit l'espace entre les éléments du menu */
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0,9em;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .menu li:hover > a {
+            position: relative;
+            color: #c41492; /* Change la couleur du texte */
+        }
+        
+        .menu li:hover > a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -3px; /* Ajuste la position verticale */
+            height: 2px;
+            background-color: #c41492; /* Couleur de surlignement */
+            transform: scaleX(1);
+            transition: transform 0.3s ease;
+            transform-origin: bottom;
+        }
+        
+        
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            list-style: none;
+            padding: 10px 0;
+            min-width: 150px;
+        }
+
+        .submenu li {
+            padding: 5px 20px;
+        }
+
+        .submenu a {
+            color: #333;
+        }
+
+        .submenu a:hover {
+            color: #800040;
+        }
+
+        .menu li:hover .submenu {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh; /* Remplir toute la hauteur de la fenêtre */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden; /* Éviter le débordement */
+        }
+        .hero video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%; /* Assurez-vous que la vidéo couvre toute la largeur */
+            min-height: 60%; /* Assurez-vous que la vidéo couvre toute la hauteur */
+            width: auto;
+            height: auto;
+            z-index: 1;
+            transform: translate(-50%, -50%); /* Centrer la vidéo */
+            object-fit: cover; /* La vidéo couvre complètement la section */
+        }
+        .hero-text {
+            position: relative;
+            font-size: 2.5em;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        /* Main Section */
+        main {
+            display: flex;
+            align-items: flex-start; /* Aligner les éléments en haut */
+            padding: 20px;
+            justify-content: space-between; /* Espacer entre le logo + titre et le texte */
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center; /* Aligner le logo et le titre verticalement */
+            justify-content: center; /* Centrer horizontalement */
+            flex-direction: column; /* Disposer le logo et le titre en colonne */
+            text-align: center; /* Centrer le texte */
+        }
+
+        .logo1 {
+            width: 100px; /* Ajustez la taille du logo */
+            height: auto; /* Maintient les proportions du logo */
+            margin-bottom: 10px; /* Espace entre le logo et le titre */
+        }
+
+        .main-content {
+            max-width: 50%; /* Contrôle la largeur du texte */
+        }
+
+        main h2 {
+            font-size: 2em;
+            margin: 0;
+            text-align: center; /* Centrer le texte du titre */
+        }
+
+/* Section des causes */
+.causes-section {
+    text-align: center;
+    margin: 35px 0;
+    padding: 50px 20px;
+    background-color: #f2f2f5; /* Arrière-plan élégant et neutre */
+    border-radius: 10px;
+}
+
+.causes-section h2 {
+    font-size: 2.5em;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px; /* Espacement pour un effet sophistiqué */
+    font-family: 'Georgia', serif;
+    color: #800040;
+}
+
+.causes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+/* Style des cartes de cause */
+.cause {
+    background: linear-gradient(135deg, #ff7b7b, #ffcc70); /* Gradient pour attirer l'attention */
+    border-radius: 20px; /* Coins plus arrondis */
+    padding: 20px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cause:hover {
+    transform: scale(1.05); /* Légère mise en relief au survol */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Style de l'icône dans chaque cause */
+.cause i {
+    font-size: 40px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+/* Style du titre dans chaque cause */
+.cause h3 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+/* Style de la description dans chaque cause */
+.cause p {
+    font-size: 0.9em;
+    color: #f5f5f5;
+}
+
+/* Réduire la grille pour les écrans plus petits */
+@media screen and (max-width: 768px) {
+    .causes {
+        grid-template-columns: repeat(2, 1fr); /* 2 colonnes pour les écrans plus petits */
+    }
+}
+
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1px;
+            background-color: #2d2d2d;
+            color: white;
+            margin-top: 100px;
+        }
+
+        .styled-quote {
+            background-color: #f8f9fa; /* Couleur de fond neutre */
+            border-left: 4px solid #800040; /* Bordure pour un effet de style */
+            padding: 20px 40px; /* Espacement interne */
+            margin: 20px auto; /* Centrage de la citation */
+            max-width: 800px; /* Largeur maximale */
+            border-radius: 10px; /* Coins arrondis */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Ombre pour donner de la profondeur */
+            text-align: center; /* Centre le texte */
+            position: relative; /* Pour le positionnement des éléments */
+            font-family: 'Georgia', serif; /* Police élégante pour les citations */
+        }
+    
+        .styled-quote h2 {
+            font-size: 1.8em; /* Taille de la citation */
+            color: #800040; /* Couleur de la citation */
+            margin: 0 0 10px; /* Espace en bas */
+            font-style: italic; /* Italique pour un effet stylistique */
+            line-height: 1.4; /* Espacement entre les lignes */
+        }
+    
+        .styled-quote footer {
+            font-size: 1em; /* Taille du texte de l'auteur */
+            color: #555; /* Couleur grise pour le texte de l'auteur */
+            margin-top: 10px; /* Espace au-dessus de l'auteur */
+            font-weight: bold; /* Gras pour l'auteur */
+        }
+    
+        /* Effets de survol */
+        .styled-quote:hover {
+            transform: scale(1.02); /* Agrandir légèrement au survol */
+            transition: transform 0.3s; /* Transition douce */
+        }
+    
+        /* Animation d'apparition */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    
+        .styled-quote {
+            animation: fadeIn 1s ease; /* Animation au chargement */
+        }
+        
+        
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+        }
+
+        .contact-button {
+            background-color: #007BFF;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .contact-button:hover {
+            background-color: #0056b3;
+        }
+
+        .main1 {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px;
+            background-color: #1c1c1c; /* Black background */
+            color: white;
+            max-width: 1200px;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-content1 {
+            max-width: 40%;
+        }
+
+        .image-content1 img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .text-content1 {
+            max-width: 50%;
+        }
+
+        .text-content1 h2 {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .text-content1 p {
+            font-size: 1.1em;
+            line-height: 1.5;
+            color: #d1d1d1;
+        }
+
+        .text-content1 p strong {
+            color: white;
+        }
+
+        /* Animation de flottement */
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Appliquer l'animation de flottement */
+.text-content1, .image-content1 img {
+    animation: float 2s ease-in-out infinite;
+}
+
+
+        .buttons1 {
+            margin-top: 20px;
+        }
+
+        .button1 {
+            display: inline-block;
+            background-color: #ff0055;
+            color: white;
+            padding: 10px 20px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover1 {
+            background-color: #e6004f;
+        }
+
+        /* Style du consentement des cookies */
+        #cookie-consent {
+            position: fixed;
+            bottom: 20px; /* Positionné en bas de la page */
+            left: 50%;
+            transform: translateX(-50%); /* Centre horizontalement */
+            background-color: #ffffff; /* Fond blanc */
+            color: #333; /* Couleur du texte */
+            padding: 15px 20px; /* Espacement interne */
+            border-radius: 5px; /* Coins arrondis */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Ombre pour donner de la profondeur */
+            display: none; /* Masqué par défaut */
+            z-index: 100; /* Au-dessus des autres éléments */
+        }
+        .cookie-button {
+            background-color: #800040; /* Couleur du bouton */
+            color: white; /* Couleur du texte */
+            border: none; /* Pas de bordure */
+            padding: 10px 15px; /* Espacement interne */
+            border-radius: 5px; /* Coins arrondis */
+            cursor: pointer; /* Curseur pointeur */
+        }
+
+        @media screen and (max-width: 768px) {
+            .main-content {
+                max-width: 100%; /* Allow content to take full width on smaller screens */
+            }
+        
+            .logo1 {
+                width: 80px; /* Adjust logo size for mobile */
+            }
+        
+            .text-content1 h2 {
+                font-size: 2em; /* Adjust font size for mobile */
+            }
+        
+            /* Adjust padding and margins if needed */
+            .main1 {
+                flex-direction: column; /* Stack the image and text on top of each other */
+                padding: 20px;
+            }
+        
+            .image-content1 {
+                max-width: 100%; /* Ensure the image scales properly */
+            }
+        }
+        
+
+    </style>
+</head>
+<body>
+
+<!-- Menu Navigation -->
+<nav>
+    <div>
+        <a href="/"><img src="{% static 'image2.png' %}" alt="Logo Rotaract" class="logo"></a>
+    </div>
+
+    <!-- Menu à droite -->
+    <ul class="menu">
+        <li>
+            <a href="/">Accueil <i class=""></i></a>
+        </li>
+        <li><a href="{% url 'NosClubs' %}">Nos Clubs</a></li>
+        <li>
+            <a href="#">Le Rotaract Maroc <i class="fas fa-chevron-down"></i></a>
+            <ul class="submenu">
+                <li><a href="{% url 'presentation' %}">Présentation</a></li>
+                <li><a href="{% url 'liste_evenements' %}">Événements</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="#">Nous rejoindre <i class="fas fa-chevron-down"></i></a>
+            <ul class="submenu">
+                <li><a href="{% url 'equipe' %}">Notre équipe</a></li>  <!-- Lien vers l'interface équipe -->
+                <li><a href="{% url 'devenir_membre' %}">Devenir Membre</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <video autoplay muted loop preload="auto">
+        <source src="{% static 'Video.mp4' %}" type="video/mp4">
+        Votre navigateur ne supporte pas la vidéo.
+    </video>
+</section>
+
+<!-- Main Section -->
+<main>
+    <div class="styled-quote">
+        <h2>“Les bénévoles n'ont pas de temps, ils ont du cœur.”</h2>
+    </div>
+</main>
+
+<!-- Main Section with Text and Image -->
+<section class="main1"> <!-- Changed from <main> to <section> -->
+    <div class="text-content1">
+        <h2>LA VOLONTÉ D'AIDER LES AUTRES</h2>
+        <p>Vous avez envie de vous engager, de vivre des expériences humaines fortes et de donner de votre temps pour des causes d'intérêt général ? <strong>Il y a forcément un club près de chez vous !</strong></p>
+        <div class="buttons1">
+            <a href="{% url 'devenir_membre' %}" class="button1">CONTACTEZ NOUS</a>
+            <a href="{% url 'NosClubs' %}" class="button1">Nos Clubs</a>
+        </div>
+    </div>
+    <div class="image-content1">
+        <img src="{% static 'image.png' %}" alt="Rotaract Image">
+    </div>
+</section>  
+
+<!-- Causes que nous soutenons -->
+<section class="causes-section">
+    <h2>Les missions que nous honorons</h2>
+    <br><br>
+    <div class="causes">
+        <div class="cause">
+            <i class="fas fa-dove"></i>
+            <h3>LA PAIX</h3>
+            <p>Amitié entre les Peuples</p>
+        </div>
+        <div class="cause">
+            <i class="fas fa-heart"></i>
+            <h3>LA SANTÉ</h3>
+            <p>Accès à des soins pour tous</p>
+        </div>
+        <div class="cause">
+            <i class="fas fa-book"></i>
+            <h3>L'ÉDUCATION</h3>
+            <p>Accès à l'éducation pour tous</p>
+        </div>
+        <div class="cause">
+            <i class="fas fa-leaf"></i>
+            <h3>L'ENVIRONNEMENT</h3>
+            <p>Protection de l'environnement</p>
+        </div>
+        <div class="cause">
+            <i class="fas fa-hand-holding-water"></i>
+            <h3>L'EAU POTABLE</h3>
+            <p>Accès à l'eau potable</p>
+        </div>
+        <div class="cause">
+            <i class="fas fa-people-carry"></i>
+            <h3>COMMUNAUTÉ</h3>
+            <p>Aide aux communautés locales</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+    &copy; 2024 Rotaract SALE BAB LAMRISSA. Tous droits réservés par <i style=" color: #4a9eec ">EL KHYARI Ilyas</i>.
+</footer>
+
+<div id="cookie-consent">
+    Ce site utilise des cookies pour améliorer votre expérience. 
+    <button class="cookie-button" id="accept-cookies">Autoriser</button>
+    <button class="cookie-button" id="reject-cookies">Ne pas autoriser</button>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const cookieConsent = document.getElementById('cookie-consent');
+        const acceptCookiesButton = document.getElementById('accept-cookies');
+        const rejectCookiesButton = document.getElementById('reject-cookies');
+
+        
+
+        // Affiche le bandeau de consentement à chaque chargement de page
+        cookieConsent.style.display = 'block'; 
+
+        acceptCookiesButton.addEventListener('click', function () {
+            localStorage.setItem('cookiesAccepted', 'true'); // Enregistre le consentement dans le stockage local
+            cookieConsent.style.display = 'none'; // Cache le bandeau
+        });
+
+        rejectCookiesButton.addEventListener('click', function () {
+            localStorage.setItem('cookiesAccepted', 'false'); // Enregistre le refus dans le stockage local
+            cookieConsent.style.display = 'none'; // Cache le bandeau
+        });
+
+    });
+</script>
+
+<script>
+    const video = document.getElementById('heroVideo');
+
+    video.addEventListener('ended', () => {
+        // Relancer la vidéo après un court délai
+        setTimeout(() => {
+            video.currentTime = 0; // Remettre la vidéo au début
+            video.play(); // Rejouer la vidéo
+        }, 100); // Délai de 100 millisecondes
+    });
+</script>
+
+
+</body>
+</html>
